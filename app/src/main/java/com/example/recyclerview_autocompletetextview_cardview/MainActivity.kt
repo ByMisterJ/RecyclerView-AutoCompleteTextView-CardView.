@@ -1,6 +1,9 @@
 package com.example.recyclerview_autocompletetextview_cardview
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -30,5 +33,20 @@ class MainActivity : AppCompatActivity() {
         // RecyclerView con forma de tabla (2 columnas)
         recyclerViewSolar.layoutManager = GridLayoutManager(this, 2)
         recyclerViewSolar.adapter = solarAdapter
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_comparar -> {
+                startActivity(Intent(this, CompararPlanetasActivity::class.java))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 }
