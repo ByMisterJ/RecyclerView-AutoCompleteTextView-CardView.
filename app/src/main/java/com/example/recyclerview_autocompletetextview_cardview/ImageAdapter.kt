@@ -3,16 +3,15 @@ package com.example.recyclerview_autocompletetextview_cardview
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageSwitcher
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 
-class ImageAdapter(
-    private val images: List<Int>,
-    private val onItemClick: (Int) -> Unit
-) : RecyclerView.Adapter<ImageAdapter.ImageViewHolder>() {
+class ImageAdapter(private val imageList: List<Int>) :
+    RecyclerView.Adapter<ImageAdapter.ImageViewHolder>() {
 
-    inner class ImageViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imageView: ImageView = view.findViewById(R.id.imageViewItem)
+    class ImageViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val laImagen: ImageView = view.findViewById(R.id.imageViewItem)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ImageViewHolder {
@@ -21,11 +20,25 @@ class ImageAdapter(
         return ImageViewHolder(view)
     }
 
-    override fun getItemCount(): Int = images.size
+    override fun getItemCount(): Int = imageList.size
 
     override fun onBindViewHolder(holder: ImageViewHolder, position: Int) {
-        val imageRes = images[position]
-        holder.imageView.setImageResource(imageRes)
-        holder.imageView.setOnClickListener { onItemClick(imageRes) }
+        // Obtiene la ID de la imagen actual
+        val imageResource = imageList[position]
+
+        // Establece la imagen en el ImageView
+        holder.laImagen.setImageResource(imageResource)
+
+        // OnClickListener para realizar acciones cuando se hace clic en una imagen
+        holder.itemView.setOnClickListener { v ->
+            // Opción 1: acceder al ImageSwitcher desde la vista raíz
+            val imageSwitcher: ImageSwitcher = v.rootView.findViewById(R.id.imageSwitcher)
+
+            // Opción 2 (alternativa): acceder desde la actividad
+            // val imageSwitcher = (v.context as Activity).findViewById<ImageSwitcher>(R.id.imageSwitcher)
+
+            // Cambia la imagen mostrada en el ImageSwitcher
+            imageSwitcher.setImageResource(imageResource)
+        }
     }
 }

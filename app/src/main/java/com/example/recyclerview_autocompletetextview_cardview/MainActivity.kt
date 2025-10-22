@@ -5,10 +5,10 @@ import android.view.View
 import android.widget.ImageSwitcher
 import android.widget.ImageView
 import android.widget.ViewSwitcher
+import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.widget.FrameLayout
 
 class MainActivity : AppCompatActivity() {
 
@@ -20,7 +20,12 @@ class MainActivity : AppCompatActivity() {
         R.drawable.image2,
         R.drawable.image3,
         R.drawable.image4,
-        R.drawable.image5
+        R.drawable.image5,
+        R.drawable.image6,
+        R.drawable.image7,
+        R.drawable.image8,
+        R.drawable.image9,
+        R.drawable.image10
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +35,7 @@ class MainActivity : AppCompatActivity() {
         imageSwitcher = findViewById(R.id.imageSwitcher)
         recyclerView = findViewById(R.id.recyclerView)
 
-        // Configurar ViewFactory del ImageSwitcher
+        // Configurar ViewFactory para el ImageSwitcher
         imageSwitcher.setFactory(object : ViewSwitcher.ViewFactory {
             override fun makeView(): View {
                 val imageView = ImageView(applicationContext)
@@ -43,14 +48,12 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        // Cargar primera imagen
+        // Cargar una imagen inicial
         imageSwitcher.setImageResource(imageList[0])
 
         // Configurar RecyclerView horizontal
         recyclerView.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        recyclerView.adapter = ImageAdapter(imageList) { imageRes ->
-            imageSwitcher.setImageResource(imageRes)
-        }
+        recyclerView.adapter = ImageAdapter(imageList)
     }
 }
