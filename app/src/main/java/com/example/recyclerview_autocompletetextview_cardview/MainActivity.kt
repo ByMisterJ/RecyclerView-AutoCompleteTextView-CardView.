@@ -5,19 +5,13 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.appcompat.widget.Toolbar
 
 class MainActivity : AppCompatActivity() {
-
-    private lateinit var recyclerViewSolar: RecyclerView
-    private lateinit var solarAdapter: SolarAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
-        recyclerViewSolar = findViewById(R.id.recyclerViewSolar)
 
         val solarList = mutableListOf(
             SolarItem("Sol 1", R.drawable.corona_solar),
@@ -28,22 +22,23 @@ class MainActivity : AppCompatActivity() {
             SolarItem("Sol 6", R.drawable.magnetosfera)
         )
 
-        solarAdapter = SolarAdapter(solarList)
-
-        // RecyclerView con forma de tabla (2 columnas)
-        recyclerViewSolar.layoutManager = GridLayoutManager(this, 2)
-        recyclerViewSolar.adapter = solarAdapter
+        // Vincular la Toolbar
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
     }
 
+    // Inflar el menú
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         return true
     }
 
+    // Manejar las acciones del menú
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
-            R.id.action_comparar -> {
-                startActivity(Intent(this, CompararPlanetasActivity::class.java))
+            R.id.menu_comparar -> {
+                val intent = Intent(this, CompararPlanetasActivity::class.java)
+                startActivity(intent)
                 true
             }
             else -> super.onOptionsItemSelected(item)

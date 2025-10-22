@@ -1,32 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="16dp">
 
-    <AutoCompleteTextView
-        android:id="@+id/autoPlaneta1"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Selecciona primer planeta"
-        android:inputType="none"
-        android:layout_marginBottom="16dp" />
+        android:orientation="vertical">
 
-    <AutoCompleteTextView
-        android:id="@+id/autoPlaneta2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Selecciona segundo planeta"
-        android:inputType="none"
-        android:layout_marginBottom="16dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Comparar Planetas"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
 
-    <TextView
-        android:id="@+id/textComparacion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Datos de comparación aparecerán aquí"
-        android:padding="8dp"
-        android:textSize="16sp" />
+        <!-- AutoCompleteTextView 1 -->
+        <AutoCompleteTextView
+            android:id="@+id/autoCompleteTextView1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Selecciona planeta 1" />
 
-</LinearLayout>
+        <!-- AutoCompleteTextView 2 -->
+        <AutoCompleteTextView
+            android:id="@+id/autoCompleteTextView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Selecciona planeta 2"
+            android:layout_marginTop="8dp" />
+
+        <!-- Tabla comparativa -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1,2"
+            android:layout_marginTop="16dp">
+
+            <TableRow>
+                <TextView android:text=" " />
+                <TextView android:text="Planeta 1" android:textStyle="bold" android:gravity="center" />
+                <TextView android:text="Planeta 2" android:textStyle="bold" android:gravity="center" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="Diámetro:" />
+                <TextView android:id="@+id/diametro1" />
+                <TextView android:id="@+id/diametro2" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="Distancia al Sol:" />
+                <TextView android:id="@+id/distancia1" />
+                <TextView android:id="@+id/distancia2" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="Densidad:" />
+                <TextView android:id="@+id/densidad1" />
+                <TextView android:id="@+id/densidad2" />
+            </TableRow>
+
+        </TableLayout>
+
+    </LinearLayout>
+</ScrollView>

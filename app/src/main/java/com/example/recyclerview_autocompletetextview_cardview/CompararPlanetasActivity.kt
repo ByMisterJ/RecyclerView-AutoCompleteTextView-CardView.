@@ -1,16 +1,10 @@
 package com.example.recyclerview_autocompletetextview_cardview
 
 import android.os.Bundle
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
-import android.widget.TextView
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
 class CompararPlanetasActivity : AppCompatActivity() {
-
-    private lateinit var autoPlaneta1: AutoCompleteTextView
-    private lateinit var autoPlaneta2: AutoCompleteTextView
-    private lateinit var textComparacion: TextView
 
     private lateinit var listaPlanetas: List<Planeta>
 
@@ -18,48 +12,55 @@ class CompararPlanetasActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.comparar_planetas)
 
-        autoPlaneta1 = findViewById(R.id.autoPlaneta1)
-        autoPlaneta2 = findViewById(R.id.autoPlaneta2)
-        textComparacion = findViewById(R.id.textComparacion)
+        // Referencias a las vistas
+        val auto1 = findViewById<AutoCompleteTextView>(R.id.autoCompleteTextView1)
+        val auto2 = findViewById<AutoCompleteTextView>(R.id.autoCompleteTextView2)
 
-        // Cargar planetas (ejemplo con datos reales aproximados)
+        val diametro1 = findViewById<TextView>(R.id.diametro1)
+        val distancia1 = findViewById<TextView>(R.id.distancia1)
+        val densidad1 = findViewById<TextView>(R.id.densidad1)
+
+        val diametro2 = findViewById<TextView>(R.id.diametro2)
+        val distancia2 = findViewById<TextView>(R.id.distancia2)
+        val densidad2 = findViewById<TextView>(R.id.densidad2)
+
+        // Cargar datos
         listaPlanetas = listOf(
-            Planeta("Mercurio", 4879.0, 5.43, 57.9),
-            Planeta("Venus", 12104.0, 5.24, 108.2),
-            Planeta("Tierra", 12742.0, 5.51, 149.6),
-            Planeta("Marte", 6779.0, 3.93, 227.9),
-            Planeta("Júpiter", 139820.0, 1.33, 778.5),
-            Planeta("Saturno", 116460.0, 0.69, 1434.0),
-            Planeta("Urano", 50724.0, 1.27, 2871.0),
-            Planeta("Neptuno", 49244.0, 1.64, 4495.0)
+            Planeta("Mercurio", 0.382, 0.387, 5400),
+            Planeta("Venus", 0.949, 0.723, 5250),
+            Planeta("Tierra", 1.0, 1.0, 5520),
+            Planeta("Marte", 0.53, 1.542, 3960),
+            Planeta("Júpiter", 11.2, 5.203, 1350),
+            Planeta("Saturno", 9.41, 9.539, 700),
+            Planeta("Urano", 3.38, 19.81, 1200),
+            Planeta("Neptuno", 3.81, 30.07, 1500),
+            Planeta("Plutón", 0.0, 39.44, 5)
         )
 
-        // Crear ArrayAdapter
-        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, listaPlanetas)
+        // Configurar el ArrayAdapter
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_dropdown_item_1line,
+            listaPlanetas
+        )
 
-        // Asignar adaptadores
-        autoPlaneta1.setAdapter(adapter)
-        autoPlaneta2.setAdapter(adapter)
+        auto1.setAdapter(adapter)
+        auto2.setAdapter(adapter)
 
-        // Listeners para cuando se selecciona un planeta
-        val updateComparacion: () -> Unit = {
-            val p1 = listaPlanetas.find { it.nombre == autoPlaneta1.text.toString() }
-            val p2 = listaPlanetas.find { it.nombre == autoPlaneta2.text.toString() }
-
-            if (p1 != null && p2 != null) {
-                val texto = """
-                    🌍 Comparando:
-                    ${p1.nombre} vs ${p2.nombre}
-                    
-                    Diámetro: ${p1.diametro} km vs ${p2.diametro} km
-                    Densidad: ${p1.densidad} g/cm³ vs ${p2.densidad} g/cm³
-                    Distancia al Sol: ${p1.distanciaSol} M km vs ${p2.distanciaSol} M km
-                """.trimIndent()
-                textComparacion.text = texto
-            }
+        // Listener para planeta 1
+        auto1.setOnItemClickListener { parent, _, position, _ ->
+            val planetaSeleccionado = parent.getItemAtPosition(position) as Planeta
+            diametro1.text = planetaSeleccionado.diametro.toString()
+            distancia1.text = planetaSeleccionado.distanciaAlSol.toString()
+            densidad1.text = planetaSeleccionado.densidad.toString()
         }
 
-        autoPlaneta1.setOnItemClickListener { _, _, _, _ -> updateComparacion() }
-        autoPlaneta2.setOnItemClickListener { _, _, _, _ -> updateComparacion() }
+        // Listener para planeta 2
+        auto2.setOnItemClickListener { parent, _, position, _ ->
+            val planetaSeleccionado = parent.getItemAtPosition(position) as Planeta
+            diametro2.text = planetaSeleccionado.diametro.toString()
+            distancia2.text = planetaSeleccionado.distanciaAlSol.toString()
+            densidad2.text = planetaSeleccionado.densidad.toString()
+        }
     }
 }
